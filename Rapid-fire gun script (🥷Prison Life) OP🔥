@@ -1,0 +1,14 @@
+local namecall
+namecall = hookmetamethod(game, "__namecall", function(self,...)
+    local method = getnamecallmethod()
+    if method == "GetAttributes" then
+        local result = namecall(self, ...)
+        result.AutoFire = true
+        result.FireRate = 0
+        result.Range = 999999999
+        result.Spread = 999999999
+        print(self,"modded")
+        return result
+    end
+    return namecall(self, ...)
+end)
